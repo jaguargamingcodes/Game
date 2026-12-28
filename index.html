@@ -1,0 +1,257 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in - Coolaura</title>
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #f0f4f9;
+    font-family: Arial, sans-serif;
+    color: #202124;
+}
+
+.container {
+    background: white;
+    width: 100%;
+    max-width: 1040px;
+    min-height: 440px;
+    border-radius: 28px;
+    padding: 48px;
+    display: flex;
+    gap: 70px;
+}
+
+.left {
+    flex: 1;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 600;
+    color: #6750a4;
+    margin-bottom: 35px;
+}
+
+h1 {
+    font-size: 36px;
+    font-weight: 400;
+    margin: 0 0 15px;
+}
+
+.subtitle {
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+.right {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-top: 70px;
+}
+
+input {
+    width: 100%;
+    padding: 16px 14px;
+    border: 1px solid #747775;
+    border-radius: 5px;
+    font-size: 16px;
+    outline: none;
+}
+
+input:focus {
+    border: 2px solid #6750a4;
+    padding: 15px 13px;
+}
+
+.link {
+    color: #6750a4;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 10px;
+    width: fit-content;
+}
+
+.bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 55px;
+}
+
+button {
+    border: none;
+    border-radius: 25px;
+    padding: 11px 26px;
+    background: #6750a4;
+    color: white;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #57418d;
+}
+
+.secondary {
+    background: transparent;
+    color: #6750a4;
+}
+
+.secondary:hover {
+    background: #f4f0fa;
+}
+
+.hidden {
+    display: none;
+}
+
+.footer {
+    max-width: 1040px;
+    width: 100%;
+    display: flex;
+    justify-content: flex-end;
+    gap: 25px;
+    padding: 18px 15px;
+    font-size: 12px;
+    color: #5f6368;
+}
+
+@media(max-width: 650px) {
+    body {
+        background: white;
+        align-items: flex-start;
+    }
+
+    .container {
+        min-height: 100vh;
+        padding: 35px 24px;
+        flex-direction: column;
+        gap: 20px;
+        border-radius: 0;
+    }
+
+    h1 {
+        font-size: 30px;
+    }
+
+    .right {
+        padding-top: 15px;
+    }
+
+    .bottom {
+        margin-top: 40px;
+    }
+}
+</style>
+</head>
+<body>
+
+<div>
+<div class="container">
+    <div class="left">
+        <div class="logo">✦ Coolaura</div>
+        <h1 id="heading">Sign in</h1>
+        <p class="subtitle" id="description">
+            Use your Coolaura account
+        </p>
+    </div>
+
+    <div class="right">
+        <div id="emailStep">
+            <input type="email" id="email"
+                placeholder="Email address"
+                autocomplete="off">
+            <div class="link">Forgot email?</div>
+        </div>
+
+        <div id="passwordStep" class="hidden">
+            <p id="emailDisplay"></p>
+            <input type="password" id="password"
+                placeholder="Password"
+                autocomplete="off">
+            <p class="link" id="forgot">Forgot password?</p>
+        </div>
+
+        <div class="bottom">
+            <button class="secondary" id="back">Create account</button>
+            <button id="next">Next</button>
+        </div>
+    </div>
+</div>
+
+<div class="footer">
+    <span>Help</span>
+    <span>Privacy</span>
+    <span>Terms</span>
+</div>
+</div>
+
+<script>
+const emailStep = document.getElementById("emailStep");
+const passwordStep = document.getElementById("passwordStep");
+const heading = document.getElementById("heading");
+const description = document.getElementById("description");
+const next = document.getElementById("next");
+const back = document.getElementById("back");
+const email = document.getElementById("email");
+const password = document.getElementById("password");
+
+next.onclick = () => {
+    if (!emailStep.classList.contains("hidden")) {
+        if (!email.checkValidity() || !email.value.trim()) {
+            email.reportValidity();
+            return;
+        }
+
+        document.getElementById("emailDisplay").textContent =
+            email.value;
+
+        emailStep.classList.add("hidden");
+        passwordStep.classList.remove("hidden");
+
+        heading.textContent = "Welcome";
+        description.textContent = "Continue with your Coolaura account";
+        back.textContent = "Back";
+        next.textContent = "Sign in";
+    } else {
+        alert("Demo only. No credentials have been saved or sent.");
+    }
+};
+
+back.onclick = () => {
+    if (passwordStep.classList.contains("hidden")) {
+        alert("Connect your own account creation system here.");
+        return;
+    }
+
+    passwordStep.classList.add("hidden");
+    emailStep.classList.remove("hidden");
+
+    heading.textContent = "Sign in";
+    description.textContent = "Use your Coolaura account";
+    back.textContent = "Create account";
+    next.textContent = "Next";
+};
+
+document.getElementById("forgot").onclick = () => {
+    alert("Password recovery demo.");
+};
+</script>
+
+</body>
+</html>
